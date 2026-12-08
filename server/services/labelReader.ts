@@ -15,10 +15,12 @@ import { completeIngredientsInBuffer } from './partialJson';
 // Three readers are implemented here; only OpenAI is called. See
 // DEFAULT_PROVIDER_CHAIN below for why, and for how to turn the others back on.
 
-// gpt-6.2-sol at low reasoning since 2026-12-08. One eval pass before the
-// switch: ingredient recall 96.5%, allergen recall 14/14, misses all naming
-// variants (Shacha vs Sacha, MSG spelled out). Not benchmarked for speed or
-// cost against 6.1. Revert to 6.1 without a deploy:
+// gpt-6.2-sol at low reasoning since 2026-12-08. Against gpt-6.1-sol, both at
+// low, three passes of every eval case at phone size run side by side:
+// median read 19.9s -> 13.0s, first ingredient on screen 9.8s -> 5.0s,
+// Japanese curry box 53s -> 34s, ingredient recall 96.7% -> 97.9%, no
+// allergen misses either side, cost per read 2.1c -> 1.8c (same token
+// prices; 6.2 writes fewer output tokens). Revert to 6.1 without a deploy:
 //   fly secrets set LABEL_VISION_MODEL_OPENAI=gpt-6.1-sol
 //
 // gpt-6.1-sol at low reasoning from 2026-10-01, chosen for cost with its
